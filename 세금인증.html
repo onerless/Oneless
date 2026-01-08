@@ -1,0 +1,29 @@
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbwL9aVe3xojFU_J-8TQa0twjiv8jlAiOJDsGCNwl9a4BjpqYQWjvws0aCY1DG3CxCvizg/exec";
+
+function submitForm(){
+  const name = document.getElementById('name').value || '익명';
+  const content = document.getElementById('content').value.trim();
+
+  if(!content){
+    alert('내용을 입력하세요');
+    return;
+  }
+
+  fetch(API_URL, {
+    method: 'POST',
+    body: JSON.stringify({
+      name: name,
+      content: content
+    })
+  })
+  .then(() => {
+    alert('접수 완료되었습니다');
+    document.getElementById('content').value = '';
+  })
+  .catch(err => {
+    console.error(err);
+    alert('전송 실패');
+  });
+}
+</script>
